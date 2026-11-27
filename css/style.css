@@ -93,12 +93,28 @@ iframe {
   background-color: transparent;
 }
 
+.media-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding-bottom: 0;
+  cursor: pointer;
+}
+
 .media-frame img,
 .media-frame video,
 .media-frame iframe {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.media-frame--rounded {
+  isolation: isolate;
+}
+
+.media-frame--rounded video {
+  border-radius: inherit;
 }
 
 .media-frame--contain img {
@@ -421,6 +437,11 @@ iframe {
     row-gap: calc(12 * var(--u));
   }
 
+  .media-frame--rounded,
+  .grid-3-tiktok .media-frame {
+    border-radius: calc(11 * var(--u));
+  }
+
   .grid-4-strip {
     display: grid;
     grid-template-columns: 194fr 196fr 196fr 196fr;
@@ -665,6 +686,11 @@ iframe {
     grid-template-columns: repeat(3, 1fr);
     column-gap: calc(6.5 * var(--m));
     row-gap: calc(4 * var(--m));
+  }
+
+  .media-frame--rounded,
+  .grid-3-tiktok .media-frame {
+    border-radius: calc(6 * var(--m));
   }
 
   .mt-sm { margin-top: calc(6 * var(--m)); }
