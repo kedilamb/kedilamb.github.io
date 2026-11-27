@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/11", "destination": "/dear-world/", "permanent": true },
+    { "source": "/11/", "destination": "/dear-world/", "permanent": true },
+    { "source": "/12", "destination": "/knicks/", "permanent": true },
+    { "source": "/12/", "destination": "/knicks/", "permanent": true }
+  ]
+}

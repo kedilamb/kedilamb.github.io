@@ -1,0 +1,673 @@
+/* ==========================================================================
+   Kedi Hickman — Portfolio Design System
+   Faithful, self-hosted Vanilla CSS recreation of kedihickman.com
+   Proportional 1024px desktop grid & 320px mobile grid
+   ========================================================================== */
+
+:root {
+  --u: calc(min(100vw, 3600px) / 1024);
+  --m: calc(100vw / 320);
+
+  --bg: #ffffff;
+  --text: #000000;
+  --link: #000000;
+  --link-hover: #004f9d;
+  --selection: #a2a2a2;
+
+  --font-sans: "Helvetica Neue", Helvetica, "Arimo", Arial, sans-serif;
+  --font-caption: "Open Sans", var(--font-sans);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+*::selection {
+  background-color: var(--selection);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  padding-bottom: 1px;
+  transition: color 0.12s ease;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--link-hover);
+}
+
+img,
+video,
+iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+
+/* ==========================================================================
+   Media & Interactive Video Players
+   ========================================================================== */
+
+.media-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: #f6f6f6;
+}
+
+.media-frame--clean {
+  background-color: transparent;
+}
+
+.media-frame img,
+.media-frame video,
+.media-frame iframe {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-frame--contain img {
+  object-fit: contain;
+}
+
+.video-player {
+  position: relative;
+  cursor: pointer;
+  background-color: #000000;
+}
+
+.video-player video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-play-btn {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.95);
+  background: rgba(0, 0, 0, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.16s ease, opacity 0.16s ease;
+}
+
+.video-play-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: #ffffff;
+  margin-left: 3px;
+}
+
+.video-player:hover .video-play-btn {
+  transform: scale(1.06);
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.video-player.is-playing .video-play-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Desktop Layout (>= 768px) — Proportional 1024-unit Readymag Grid
+   ========================================================================== */
+
+@media (min-width: 768px) {
+  .mobile-only {
+    display: none !important;
+  }
+
+  /* Fixed Top-Left Identity */
+  .brand-header {
+    position: fixed;
+    left: calc(31.72 * var(--u));
+    top: calc(27 * var(--u));
+    z-index: 200;
+  }
+
+  .brand-name {
+    display: block;
+    font-size: calc(10 * var(--u));
+    font-weight: 500;
+    font-style: normal;
+    line-height: calc(13 * var(--u));
+  }
+
+  .brand-role {
+    display: block;
+    font-size: calc(10 * var(--u));
+    font-weight: 500;
+    font-style: normal;
+    line-height: calc(18 * var(--u));
+  }
+
+  /* Fixed Project Blurb (Sidebar) */
+  .project-blurb {
+    position: fixed;
+    left: calc(31.72 * var(--u));
+    top: calc(88 * var(--u));
+    width: calc(128 * var(--u));
+    z-index: 200;
+  }
+
+  .blurb-copy {
+    font-size: calc(10 * var(--u));
+    line-height: calc(12 * var(--u));
+    font-weight: 500;
+    font-style: italic;
+    margin-bottom: calc(12 * var(--u));
+  }
+
+  .blurb-credit {
+    font-size: calc(10 * var(--u));
+    line-height: calc(12 * var(--u));
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  /* Fixed Project Navigation (Sidebar) */
+  .project-nav {
+    position: fixed;
+    left: calc(32 * var(--u));
+    top: calc(189 * var(--u));
+    width: calc(152 * var(--u));
+    z-index: 200;
+  }
+
+  .nav-heading {
+    font-size: calc(10 * var(--u));
+    line-height: calc(18 * var(--u));
+    font-weight: 700;
+    font-style: italic;
+  }
+
+  .nav-list li {
+    font-size: calc(10 * var(--u));
+    line-height: calc(18 * var(--u));
+    font-weight: 500;
+    font-style: italic;
+  }
+
+  /* Home & About Stage */
+  .stage-page {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+  }
+
+  .portrait-frame {
+    position: absolute;
+    left: calc(648 * var(--u));
+    top: max(calc(24 * var(--u)), calc((100vh - 456 * var(--u)) / 2));
+    width: calc(344 * var(--u));
+    height: calc(456 * var(--u));
+  }
+
+  .portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* About Details Column */
+  .about-info {
+    position: fixed;
+    left: calc(32 * var(--u));
+    top: calc(190.47 * var(--u));
+    width: calc(192 * var(--u));
+    z-index: 200;
+  }
+
+  .about-heading {
+    font-size: calc(10 * var(--u));
+    line-height: calc(18 * var(--u));
+    font-weight: 700;
+    font-style: italic;
+  }
+
+  .about-line {
+    font-size: calc(10 * var(--u));
+    line-height: calc(18 * var(--u));
+    font-weight: 500;
+    font-style: italic;
+  }
+
+  .about-micro {
+    font-size: calc(6 * var(--u));
+    line-height: calc(10 * var(--u));
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  /* Project Main Content Column */
+  .project-main {
+    margin-left: calc(192 * var(--u));
+    width: calc(800 * var(--u));
+    padding-top: calc(28 * var(--u));
+    padding-bottom: calc(48 * var(--u));
+  }
+
+  .project-main--792 {
+    width: calc(792 * var(--u));
+  }
+
+  .project-main--799 {
+    width: calc(799 * var(--u));
+  }
+
+  .project-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    min-height: calc(18 * var(--u));
+    margin-bottom: calc(3 * var(--u));
+  }
+
+  .project-topbar--tight {
+    margin-bottom: 0;
+  }
+
+  .project-title {
+    font-size: calc(10 * var(--u));
+    line-height: calc(18 * var(--u));
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  .project-accolade {
+    font-size: calc(10 * var(--u));
+    line-height: calc(18 * var(--u));
+    font-weight: 500;
+    font-style: italic;
+    text-align: right;
+  }
+
+  /* Typography inside project pages */
+  .section-note {
+    font-size: calc(10 * var(--u));
+    line-height: calc(12 * var(--u));
+    font-weight: 500;
+    font-style: italic;
+    margin-top: calc(10 * var(--u));
+    margin-bottom: calc(10 * var(--u));
+  }
+
+  .section-note--bold {
+    font-weight: 700;
+  }
+
+  .micro-caption {
+    font-family: var(--font-caption);
+    font-size: calc(6 * var(--u));
+    line-height: calc(8 * var(--u));
+    font-weight: 400;
+    font-style: italic;
+    margin-top: calc(8 * var(--u));
+    margin-bottom: calc(6 * var(--u));
+  }
+
+  .credits-stack {
+    width: calc(400 * var(--u));
+    display: flex;
+    flex-direction: column;
+    gap: calc(15 * var(--u));
+    margin-top: calc(12 * var(--u));
+  }
+
+  .credit-group p {
+    font-size: calc(10 * var(--u));
+    line-height: calc(12 * var(--u));
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .credit-group strong {
+    font-weight: 700;
+  }
+
+  /* Reusable Proportional Grids */
+  .grid-2,
+  .grid-2--cookie-top,
+  .grid-2--cookie-bot,
+  .grid-2--dear-world,
+  .grid-2--knicks,
+  .grid-2--potato-ig {
+    display: grid;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr 1fr;
+    gap: calc(16 * var(--u));
+  }
+
+  .grid-2--wide-gap {
+    gap: calc(31 * var(--u));
+  }
+
+  .grid-2--cookie-top {
+    grid-template-columns: 393fr 392fr;
+    gap: calc(14 * var(--u));
+  }
+
+  .grid-2--cookie-bot {
+    grid-template-columns: 1fr 1fr;
+    gap: calc(9 * var(--u));
+  }
+
+  .grid-2--dear-world {
+    grid-template-columns: 320fr 464fr;
+    gap: calc(16 * var(--u));
+  }
+
+  .grid-2--knicks {
+    grid-template-columns: 568fr 224fr;
+    gap: calc(8 * var(--u));
+    margin-top: calc(8 * var(--u));
+  }
+
+  .grid-2--potato-ig {
+    grid-template-columns: 393fr 382fr;
+    gap: calc(17 * var(--u));
+    margin-top: calc(17 * var(--u));
+  }
+
+  .grid-3-tiktok {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: calc(18 * var(--u));
+    row-gap: calc(12 * var(--u));
+  }
+
+  .grid-4-strip {
+    display: grid;
+    grid-template-columns: 194fr 196fr 196fr 196fr;
+    gap: calc(6 * var(--u));
+    margin-top: calc(16 * var(--u));
+  }
+
+  .mt-sm { margin-top: calc(9 * var(--u)); }
+  .mt-md { margin-top: calc(14 * var(--u)); }
+  .mt-lg { margin-top: calc(24 * var(--u)); }
+
+  /* Dear World Freeform Social Collage (exact Readymag 1024-grid coordinates relative to x=192, y=528) */
+  .dear-world-collage {
+    position: relative;
+    width: calc(816 * var(--u));
+    height: calc(355 * var(--u));
+    margin-top: calc(8 * var(--u));
+  }
+
+  .dear-world-collage .collage-item {
+    position: absolute;
+    background: transparent;
+  }
+
+  .dear-world-collage .collage-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* ==========================================================================
+   Mobile Layout (<= 767px) — Proportional 320-unit Readymag Grid
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  .desktop-only {
+    display: none !important;
+  }
+
+  .video-play-btn {
+    width: calc(44 * var(--m));
+    height: calc(44 * var(--m));
+    border-width: 2px;
+  }
+
+  .video-play-btn svg {
+    width: calc(16 * var(--m));
+    height: calc(16 * var(--m));
+  }
+
+  .brand-header {
+    padding: calc(19 * var(--m)) calc(24 * var(--m)) 0;
+  }
+
+  .brand-name {
+    display: block;
+    font-size: calc(10 * var(--m));
+    font-weight: 500;
+    line-height: calc(13 * var(--m));
+  }
+
+  .brand-role {
+    display: block;
+    font-size: calc(10 * var(--m));
+    font-weight: 500;
+    line-height: calc(18 * var(--m));
+  }
+
+  /* Sidebar nav shown on Home, hidden on subpages just like Readymag mobile */
+  .project-nav {
+    display: none;
+  }
+
+  body.page-home .project-nav {
+    display: block;
+    padding: calc(12 * var(--m)) calc(24 * var(--m)) 0;
+  }
+
+  .nav-heading {
+    font-size: calc(10 * var(--m));
+    line-height: calc(18 * var(--m));
+    font-weight: 700;
+    font-style: italic;
+  }
+
+  .nav-list li {
+    font-size: calc(10 * var(--m));
+    line-height: calc(18 * var(--m));
+    font-weight: 500;
+    font-style: italic;
+  }
+
+  /* Home Portrait on Mobile */
+  body.page-home .portrait-frame {
+    margin: calc(28 * var(--m)) auto calc(48 * var(--m));
+    width: calc(224 * var(--m));
+    aspect-ratio: 224 / 297;
+  }
+
+  /* About Page on Mobile */
+  body.page-about .about-mobile-wrap {
+    padding: calc(12 * var(--m)) calc(24 * var(--m)) calc(44 * var(--m));
+  }
+
+  .about-heading {
+    font-size: calc(10 * var(--m));
+    line-height: calc(18 * var(--m));
+    font-weight: 700;
+    font-style: italic;
+  }
+
+  .about-line {
+    font-size: calc(10 * var(--m));
+    line-height: calc(18 * var(--m));
+    font-weight: 500;
+    font-style: italic;
+  }
+
+  .about-micro {
+    font-size: calc(6.5 * var(--m));
+    line-height: calc(11 * var(--m));
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  .about-mobile-portrait {
+    margin: calc(8 * var(--m)) auto calc(14 * var(--m));
+    width: calc(224 * var(--m));
+    aspect-ratio: 224 / 297;
+  }
+
+  /* Project Subpages on Mobile */
+  .project-blurb {
+    padding: calc(14 * var(--m)) calc(24 * var(--m)) 0;
+    width: calc(296 * var(--m));
+  }
+
+  .blurb-copy {
+    font-size: calc(10 * var(--m));
+    line-height: calc(12 * var(--m));
+    font-weight: 500;
+    font-style: italic;
+    margin-bottom: calc(12 * var(--m));
+  }
+
+  .blurb-credit {
+    font-size: calc(10 * var(--m));
+    line-height: calc(12 * var(--m));
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  .project-main {
+    padding: calc(16 * var(--m)) calc(24 * var(--m)) calc(44 * var(--m));
+  }
+
+  .project-topbar {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: calc(6 * var(--m));
+  }
+
+  .project-title {
+    font-size: calc(10 * var(--m));
+    line-height: calc(16 * var(--m));
+    font-weight: 500;
+  }
+
+  .project-accolade {
+    font-size: calc(7.5 * var(--m));
+    line-height: calc(12 * var(--m));
+    font-weight: 500;
+    font-style: italic;
+    margin-top: calc(1 * var(--m));
+  }
+
+  .section-note {
+    font-size: calc(8.5 * var(--m));
+    line-height: calc(11.5 * var(--m));
+    font-weight: 500;
+    font-style: italic;
+    margin-top: calc(8 * var(--m));
+    margin-bottom: calc(8 * var(--m));
+  }
+
+  .section-note--bold {
+    font-weight: 700;
+  }
+
+  .micro-caption {
+    font-family: var(--font-caption);
+    font-size: calc(5.5 * var(--m));
+    line-height: calc(7.5 * var(--m));
+    font-weight: 400;
+    font-style: italic;
+    margin-top: calc(6 * var(--m));
+    margin-bottom: calc(5 * var(--m));
+  }
+
+  .credits-stack {
+    display: flex;
+    flex-direction: column;
+    gap: calc(14 * var(--m));
+    margin-top: calc(12 * var(--m));
+  }
+
+  .credit-group p {
+    font-size: calc(9 * var(--m));
+    line-height: calc(12 * var(--m));
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .credit-group strong {
+    font-weight: 700;
+  }
+
+  /* Mobile Grids */
+  .grid-2,
+  .grid-2--wide-gap,
+  .grid-2--cookie-top,
+  .grid-2--cookie-bot,
+  .grid-2--dear-world,
+  .grid-2--knicks {
+    display: flex;
+    flex-direction: column;
+    gap: calc(12 * var(--m));
+  }
+
+  /* Hasbro 2-up IG row & 3x2 TikTok grid stay side-by-side on mobile too */
+  .grid-2--potato-ig {
+    display: grid;
+    grid-template-columns: 139fr 135fr;
+    gap: calc(6 * var(--m));
+    margin-top: calc(6 * var(--m));
+  }
+
+  .grid-3-tiktok {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: calc(6.5 * var(--m));
+    row-gap: calc(4 * var(--m));
+  }
+
+  .mt-sm { margin-top: calc(6 * var(--m)); }
+  .mt-md { margin-top: calc(10 * var(--m)); }
+  .mt-lg { margin-top: calc(18 * var(--m)); }
+}
